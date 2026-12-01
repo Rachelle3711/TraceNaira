@@ -878,3 +878,16 @@ div.pf-row{cursor:default}
 .pf-push em{font:700 13px var(--f-body);font-style:normal;color:var(--mut);text-align:right;max-width:130px}
 .pf-push em.on{color:var(--green)}
 .pf-on-btn{flex:none;height:34px;padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:var(--on-ink);font:700 13px var(--f-body);cursor:pointer}
+
+/* Phones: no beige strip at the top or bottom of the screen.
+   iPhone (Safari and the Home Screen app) can leave a strip outside the page; it now shows
+   dark green at the top (behind the green headers) and the page colour at the bottom. */
+@media (max-width: 480px) {
+  html { background: linear-gradient(to bottom, #0F2A1E 0 50%, var(--page) 50% 100%); min-height: 100%; }
+  body { background: transparent; }
+  .app { box-shadow: none; }
+}
+/* Home Screen app: fill the whole screen, including behind the status bar and home bar */
+@media (display-mode: standalone) {
+  .app { min-height: 100vh; }
+}
