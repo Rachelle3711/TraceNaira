@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { CaseScreen } from "@/components/CaseScreens";
 import { Guard } from "@/components/Guard";
+import { CaseMissing } from "@/components/Lost";
 import { claimGuestCases, watchCase, type Case } from "@/lib/case";
 import { isGuestId, readClaimMap } from "@/lib/guest";
 
@@ -35,11 +36,13 @@ export default function CasePage() {
     <Guard guest>
       {c ? (
         <CaseScreen c={c} owner={owner} />
+      ) : c === null ? (
+        <CaseMissing id={id} />
       ) : (
         <div className="tk">
           <header className="hs-top">
             <h1>Your case</h1>
-            <p>{c === null ? "This case isn't on this phone or account." : "Loading…"}</p>
+            <p>Loading…</p>
           </header>
         </div>
       )}

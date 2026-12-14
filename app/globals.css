@@ -903,3 +903,10 @@ div.pf-row{cursor:default}
 .us-row{min-height:64px}
 .us-top{margin-top:18px}
 .us-top:empty{display:none}
+
+/* ---------- Case not found, and the 404 page ---------- */
+.lost-top{padding-bottom:84px}
+.lost-ic{width:56px;height:56px;border-radius:50%;background:var(--mint2);color:var(--green);display:grid;place-items:center}
+.lost-ic .ic{width:26px;height:26px;stroke-width:2}
+.lost-foot{margin-top:auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.lost-foot .tk-btn{flex:none}

@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import { useAuth } from '@/components/AuthProvider'
 import { Brand } from '@/components/Brand'
 import { Guard } from '@/components/Guard'
+import { CaseMissing } from '@/components/Lost'
 import { track } from '@/lib/analytics'
 import { statusText, watchCase, type Case } from '@/lib/case'
 import { naira } from '@/lib/format'
@@ -57,12 +58,13 @@ export default function DisputeSlip() {
   useEffect(() => (loading ? undefined : watchCase(user?.uid ?? null, id, setC)), [loading, user, id])
 
   const back = `/case/${id}`
+  if (c === null) return <Guard guest><CaseMissing id={id} /></Guard>
   if (!c) {
     return (
       <Guard guest>
         <div className="tk">
           <Top back={back} />
-          <p className="tk-note">{c === null ? 'Case not found.' : 'Loading…'}</p>
+          <p className="tk-note">Loading…</p>
         </div>
       </Guard>
     )
