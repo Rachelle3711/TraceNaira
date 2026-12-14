@@ -11,7 +11,8 @@ const mono = Space_Mono({ subsets: ['latin'], weight: ['400', '700'], variable: 
 
 export const metadata: Metadata = {
   title: 'TraceNaira',
-  description: 'Follow every step. Own every transfer.',
+  description: 'Track a failed or stuck bank transfer in Nigeria.',
+  icons: { icon: '/icon.png', apple: '/icons/apple-icon.png' },
   // On iPhone, "Add to Home Screen" opens it full screen with this name
   appleWebApp: { capable: true, title: 'TraceNaira', statusBarStyle: 'black-translucent' },
 }

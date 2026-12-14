@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'TraceNaira',
     short_name: 'TraceNaira',
-    description: 'Follow every step. Own every transfer.',
+    description: 'Track a failed or stuck bank transfer in Nigeria.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0F2A1E',
