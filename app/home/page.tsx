@@ -5,6 +5,7 @@ import { useAuth } from '@/components/AuthProvider'
 import { when } from '@/components/CaseScreens'
 import { Guard, initials } from '@/components/Guard'
 import { Path, pathNames, whereNow } from '@/components/MoneyPath'
+import { UsageAsk } from '@/components/UsageAsk'
 import { VerifyBanner } from '@/components/VerifyBanner'
 import { isRefunded, watchCases, type Case } from '@/lib/case'
 import { dur, naira, roughly } from '@/lib/format'
@@ -172,6 +173,8 @@ export default function Home() {
           </div>
         )}
         {!cases && <div className="hm-card hm-wait" aria-hidden />}
+
+        {cases && <UsageAsk />}
 
         <div className="hm-verify"><VerifyBanner /></div>
 

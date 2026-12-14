@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Path, pathNames, whereNow } from "@/components/MoneyPath";
+import { track } from "@/lib/analytics";
 import { contactFor } from "@/lib/bankDirectory";
 import { isWallet } from "@/lib/banks";
 import {
@@ -277,7 +278,9 @@ function MessageStep({
   const contact = contactFor(c.from);
 
   async function copy() {
-    setCopied(await copyText(msg));
+    const ok = await copyText(msg);
+    if (ok) track("message_copied");
+    setCopied(ok);
     setTimeout(() => setCopied(false), 2500);
   }
 
@@ -384,7 +387,12 @@ function SupportStep({ c, now, way }: { c: Case; now: number; way: 1 | 2 }) {
           </p>
           {contact.phone && (
             <div className="tk-contacts">
-              <a href={`tel:${contact.phone}`}>Call {c.from}</a>
+              <a
+                href={`tel:${contact.phone}`}
+                onClick={() => track("bank_called")}
+              >
+                Call {c.from}
+              </a>
             </div>
           )}
         </>

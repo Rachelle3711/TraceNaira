@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import { useAuth } from '@/components/AuthProvider'
 import { Brand } from '@/components/Brand'
 import { Guard } from '@/components/Guard'
+import { track } from '@/lib/analytics'
 import { statusText, watchCase, type Case } from '@/lib/case'
 import { naira } from '@/lib/format'
 import { journey } from '@/lib/journey'
@@ -87,8 +88,14 @@ export default function DisputeSlip() {
 
   async function share() {
     const r = await shareText(`${proofText(c!)}\n\n${bankMessage(c!)}`)
+    if (r !== 'failed') track('slip_shared')
     setMsg(r === 'copied' ? 'Copied ✓' : '')
     setTimeout(() => setMsg(''), 2500)
+  }
+
+  function print() {
+    track('slip_printed')
+    window.print()
   }
 
   return (
@@ -134,7 +141,7 @@ export default function DisputeSlip() {
         </article>
 
         <div className="sl-btns noprint">
-          <button className="tk-btn" onClick={() => window.print()}><Print /> Print or save as PDF</button>
+          <button className="tk-btn" onClick={print}><Print /> Print or save as PDF</button>
           <button className="tk-btn ol" onClick={share}><Share /> {msg || 'Share slip'}</button>
         </div>
       </div>

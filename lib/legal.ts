@@ -1,7 +1,7 @@
 // Words for the Terms and Privacy pages. Change them here and both pages update.
 // Change UPDATED whenever the meaning changes.
 
-export const UPDATED = '24 November 2026'
+export const UPDATED = '14 December 2026'
 
 // A paragraph, a paragraph with a bold lead-in, or a bullet list
 export type Block = string | { b: string; t: string } | { li: string[] }
@@ -27,6 +27,7 @@ export const PRIVACY: LegalDoc = {
         { b: 'Your account:', t: ' your name, email address and phone number. If you use Google, we get your name and email from Google. Your password is handled by Google Firebase; we never see it.' },
         { b: 'Your cases:', t: ' the amount, sending bank, receiving bank, payment type, date and time you sent it, and what your bank app showed. For ATM cases, where the ATM is. If you add it, the session ID from your receipt. Then whether the money arrived or came back, and when.' },
         { b: 'If you turn on phone alerts:', t: ' a code from your browser that lets us send alerts to this phone, the type of phone and browser, and which alerts you chose. We delete it when you log out, turn alerts off in your browser, or delete your account.' },
+        { b: 'How the app is used, only if you allow it:', t: ' which screens are opened and which buttons are tapped, like starting a report or sharing a slip, with your type of phone and browser and your rough location. For a report, this includes the payment type and what your bank app showed. It never includes your name, email, phone number, amounts, banks, session ID or case ID.' },
         { b: 'On your phone only:', t: " your settings (like dark mode), which notifications you've read, and a guest case if you haven't made an account yet. These stay in your browser and don't reach us." },
       ],
     },
@@ -45,6 +46,7 @@ export const PRIVACY: LegalDoc = {
             'To work out when it should arrive or come back, using CBN rules',
            'To show you alerts, in the app and on your phone if you turn them on, when a transfer is late or a refund is due',
             'To keep your account safe',
+            'To see which parts of the app help people and what to fix',
           ],
         },
         'We use your account details because you asked us to keep your cases (your agreement to these Terms), and your case details to provide the tracking you asked for.',
@@ -61,6 +63,7 @@ export const PRIVACY: LegalDoc = {
       h: 'Who else handles it',
       body: [
         { b: 'Google Firebase', t: ' stores your account and cases and handles sign-in.' },
+        { b: 'Google Analytics', t: ' counts how the app is used, only if you allow it. It saves a random ID in cookies on your browser, so we can tell one visitor from another without knowing who you are. We keep its advertising features off.' },
         { b: 'Netlify', t: ' hosts the app.' },
         { b: 'Fontshare', t: " supplies the app's font, so your browser contacts it when a page loads." },
         "Their servers may be outside Nigeria. They only process data to run the app for us, under their own security and data-protection terms. We don't sell or share your data with anyone else, including banks, unless the law requires it.",
@@ -69,7 +72,7 @@ export const PRIVACY: LegalDoc = {
     {
       h: 'How long we keep it',
       body: [
-        "We keep your account and cases until you delete them. Clear history removes cases straight away. Delete account removes your login, your details and all your cases. Anonymous records in the timing pool stay, because they can't be traced back to you.",
+        "We keep your account and cases until you delete them. Clear history removes cases straight away. Delete account removes your login, your details and all your cases. Anonymous records in the timing pool stay, because they can't be traced back to you. Google Analytics keeps usage records for up to 14 months.",
       ],
     },
     {
@@ -82,6 +85,7 @@ export const PRIVACY: LegalDoc = {
             'Correct it: Edit details in Profile',
             'Take a copy: Export gives you a CSV file',
             'Delete it: Clear history or Delete account in Profile',
+            'Stop sharing app usage: the switch at the top of this page, or in Profile',
             'Withdraw your agreement by deleting your account',
             'Complain to the Nigeria Data Protection Commission (ndpc.gov.ng)',
           ],

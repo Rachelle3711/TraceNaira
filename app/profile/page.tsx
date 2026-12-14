@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { BankPicker } from "@/components/BankPicker";
 import { ClearSheet } from "@/components/CaseList";
 import { Guard, initials } from "@/components/Guard";
+import { UsageSwitch } from "@/components/UsageAsk";
 import {
   clearCases,
   downloadCsv,
@@ -440,6 +441,7 @@ function Profile() {
 
       <p className="pf-h">YOUR DATA</p>
       <div className="pf-group">
+        <UsageSwitch />
         <Row
           icon={I.bin}
           title="Clear history"

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { BankPicker, Mono } from "@/components/BankPicker";
 import { Guard } from "@/components/Guard";
+import { track } from "@/lib/analytics";
 import { addCase, statusText, type BankAppSays, type Case } from "@/lib/case";
 import { naira } from "@/lib/format";
 import { watchGuest } from "@/lib/guest";
@@ -143,6 +144,7 @@ export default function Report() {
   const close = () => router.push(user ? "/home" : "/");
 
   function pickType(x: PayType) {
+    if (!type) track("report_started"); // not again if they go back and change it
     setType(x);
     setStep(2);
   }
@@ -177,6 +179,11 @@ export default function Report() {
         sentAtSource: "user",
         bankAppSays: says as BankAppSays,
         ...(t === "ATM" ? { location: location.trim() } : {}),
+      });
+      track("report_finished", {
+        payment_type: t,
+        app_says: says ?? "",
+        guest: !user,
       });
       setSavedId(saved.id);
     } catch {
@@ -405,6 +412,7 @@ export default function Report() {
                   onClick={() => {
                     setSays(v);
                     if (v !== "not_debited") setStep(5);
+                    else track("report_not_debited");
                   }}
                 >
                   <i />

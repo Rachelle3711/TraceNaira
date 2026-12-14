@@ -891,3 +891,15 @@ div.pf-row{cursor:default}
 @media (display-mode: standalone) {
   .app { min-height: 100vh; }
 }
+
+/* ---------- "Help us improve": the usage card and its switch ---------- */
+.us-card{margin:18px 20px 0;background:var(--mint);border:1.5px solid var(--mint-edge);border-radius:16px;padding:16px}
+.us-card b{font:700 16px var(--f-body)}
+.us-card p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mint-fg)}
+.us-card a{color:inherit;font-weight:700}
+.us-card div{display:flex;gap:10px;margin-top:14px}
+.us-card .tk-btn{min-height:46px;border-radius:12px}
+.us-thanks{margin:18px 20px 0;text-align:center;font:600 14px var(--f-body);color:var(--mint-fg)}
+.us-row{min-height:64px}
+.us-top{margin-top:18px}
+.us-top:empty{display:none}

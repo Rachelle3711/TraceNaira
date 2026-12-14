@@ -10,6 +10,7 @@ import { dur, naira } from "@/lib/format";
 import { watchGuest } from "@/lib/guest";
 import { withNext } from "@/lib/next";
 import { Brand } from "@/components/Brand";
+import { UsageAsk } from "@/components/UsageAsk";
 
 // The white TraceNaira mark used in the green header
 const Mark = () => (
@@ -148,6 +149,8 @@ export default function Start() {
         </div>
         <Path now={2} names={["Opay", "NIBSS", "FCMB"]} />
       </div>
+
+      <UsageAsk />
 
       <div className="wl-foot">
         <Link className="wl-btn" href="/report">

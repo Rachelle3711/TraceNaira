@@ -2,6 +2,7 @@ import {
   addDoc, collection, doc, getDocs, onSnapshot, orderBy, query, serverTimestamp,
   Timestamp, updateDoc, writeBatch, type DocumentData,
 } from 'firebase/firestore'
+import { track } from './analytics'
 import { getDb } from './firebase'
 import { addGuest, patchGuest, readClaimMap, readGuest, removeGuest, saveClaimMap, watchGuest } from './guest'
 import { recordTiming } from './timings'
@@ -88,6 +89,7 @@ export const markFailed = (o: Owner, id: string) =>
 export async function markOutcome(o: Owner, c: Case, outcome: Outcome, at: number) {
   await patchCase(o, c.id, { status: 'resolved', resolvedAt: at, outcome })
   recordTiming(c, outcome, at)
+  track('case_closed', { outcome })
 }
 
 // True when the money came back to the sender

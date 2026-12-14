@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { UPDATED, type Block, type LegalDoc } from "@/lib/legal";
@@ -32,9 +33,11 @@ function Body({ b }: { b: Block }) {
 export function LegalPage({
   doc,
   other,
+  top,
 }: {
   doc: LegalDoc;
   other: { href: string; title: string };
+  top?: ReactNode; // shown under the header, e.g. the usage switch on Privacy
 }) {
   const router = useRouter();
   function back() {
@@ -55,6 +58,7 @@ export function LegalPage({
         <h1>{doc.title}</h1>
         <p>Last updated {UPDATED}</p>
       </header>
+      {top}
       <p className="lg-intro">{doc.intro}</p>
       <div className="lg-body">
         {doc.sections.map((s, i) => (

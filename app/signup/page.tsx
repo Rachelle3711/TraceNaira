@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   createUserWithEmailAndPassword,
+  getAdditionalUserInfo,
   sendEmailVerification,
   signInWithPopup,
   signInWithRedirect,
@@ -12,6 +13,7 @@ import {
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { AuthCard, AuthField, AuthTop, ErrorLine, GoogleButton, SafeLine } from '@/components/AuthParts'
 import { useAuth } from '@/components/AuthProvider'
+import { track } from '@/lib/analytics'
 import { authError, errorField, looksLikeEmail } from '@/lib/authErrors'
 import { getAuthInstance, getDb, googleProvider } from '@/lib/firebase'
 import { getNext, withNext } from '@/lib/next'
@@ -61,6 +63,7 @@ export default function Signup() {
     creating.current = true
     try {
       const { user: u } = await createUserWithEmailAndPassword(getAuthInstance(), email.trim(), password)
+      track('sign_up', { method: 'email' })
       await updateProfile(u, { displayName: name.trim() })
       await sendEmailVerification(u).catch(() => {}) // a failed email shouldn't block sign-up
       await setDoc(doc(getDb(), 'users', u.uid), {
@@ -80,7 +83,8 @@ export default function Signup() {
     if (!agree) return setErrs({ agree: 'Tick this box to continue.' })
     setErrs({})
     try {
-      await signInWithPopup(getAuthInstance(), googleProvider())
+      const cred = await signInWithPopup(getAuthInstance(), googleProvider())
+      track(getAdditionalUserInfo(cred)?.isNewUser ? 'sign_up' : 'login', { method: 'google' })
     } catch (x) {
       if ((x as { code?: string }).code === 'auth/popup-blocked') return signInWithRedirect(getAuthInstance(), googleProvider())
       setErrs({ google: authError(x) })

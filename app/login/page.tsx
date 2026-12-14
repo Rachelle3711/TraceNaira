@@ -2,9 +2,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { signInWithEmailAndPassword, signInWithPopup, signInWithRedirect } from 'firebase/auth'
+import { getAdditionalUserInfo, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect } from 'firebase/auth'
 import { AuthCard, AuthField, AuthTop, ErrorLine, GoogleButton, SafeLine } from '@/components/AuthParts'
 import { useAuth } from '@/components/AuthProvider'
+import { track } from '@/lib/analytics'
 import { authError, errorField, looksLikeEmail } from '@/lib/authErrors'
 import { getAuthInstance, googleProvider } from '@/lib/firebase'
 import { getNext, withNext } from '@/lib/next'
@@ -39,6 +40,7 @@ export default function Login() {
     setBusy(true)
     try {
       await signInWithEmailAndPassword(getAuthInstance(), email.trim(), password)
+      track('login', { method: 'email' })
     } catch (x) {
       setErrs({ [errorField(x)]: authError(x) })
       setBusy(false)
@@ -48,7 +50,8 @@ export default function Login() {
   async function google() {
     setErrs({})
     try {
-      await signInWithPopup(getAuthInstance(), googleProvider())
+      const cred = await signInWithPopup(getAuthInstance(), googleProvider())
+      track(getAdditionalUserInfo(cred)?.isNewUser ? 'sign_up' : 'login', { method: 'google' })
     } catch (x) {
       if ((x as { code?: string }).code === 'auth/popup-blocked') return signInWithRedirect(getAuthInstance(), googleProvider())
       setErrs({ google: authError(x) })

@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { track } from './analytics'
 import { app, getDb } from './firebase'
 import type { Settings } from './settings'
 
@@ -70,6 +71,7 @@ export async function enablePush(uid: string, s: Settings): Promise<PushState> {
   const answer = await Notification.requestPermission()
   if (answer !== 'granted') return answer === 'denied' ? 'denied' : 'off'
   await register(uid, s)
+  track('alerts_on')
   return 'on'
 }
 
