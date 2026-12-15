@@ -4,10 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   createUserWithEmailAndPassword,
-  getAdditionalUserInfo,
   sendEmailVerification,
-  signInWithPopup,
-  signInWithRedirect,
   updateProfile,
 } from 'firebase/auth'
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
@@ -15,7 +12,8 @@ import { AuthCard, AuthField, AuthTop, ErrorLine, GoogleButton, SafeLine } from 
 import { useAuth } from '@/components/AuthProvider'
 import { track } from '@/lib/analytics'
 import { authError, errorField, looksLikeEmail } from '@/lib/authErrors'
-import { getAuthInstance, getDb, googleProvider } from '@/lib/firebase'
+import { getAuthInstance, getDb } from '@/lib/firebase'
+import { continueWithGoogle, useGoogleReturn } from '@/lib/google'
 import { getNext, withNext } from '@/lib/next'
 
 // Nigerian mobile number without the leading 0: 10 digits, e.g. 803 123 4567
@@ -38,6 +36,7 @@ export default function Signup() {
   const creating = useRef(false) // stops the redirect below from firing mid sign-up
   const [next, setNextPath] = useState('/home') // read after load to avoid a server/browser mismatch
   useEffect(() => setNextPath(getNext()), [])
+  useGoogleReturn((google) => setErrs({ google }))
 
   // Signed in with Google (or already signed in): go back to where they came from
   useEffect(() => {
@@ -82,13 +81,8 @@ export default function Signup() {
   async function google() {
     if (!agree) return setErrs({ agree: 'Tick this box to continue.' })
     setErrs({})
-    try {
-      const cred = await signInWithPopup(getAuthInstance(), googleProvider())
-      track(getAdditionalUserInfo(cred)?.isNewUser ? 'sign_up' : 'login', { method: 'google' })
-    } catch (x) {
-      if ((x as { code?: string }).code === 'auth/popup-blocked') return signInWithRedirect(getAuthInstance(), googleProvider())
-      setErrs({ google: authError(x) })
-    }
+    const google = await continueWithGoogle()
+    if (google) setErrs({ google })
   }
 
   return (

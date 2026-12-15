@@ -2,12 +2,13 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { getAdditionalUserInfo, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect } from 'firebase/auth'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 import { AuthCard, AuthField, AuthTop, ErrorLine, GoogleButton, SafeLine } from '@/components/AuthParts'
 import { useAuth } from '@/components/AuthProvider'
 import { track } from '@/lib/analytics'
 import { authError, errorField, looksLikeEmail } from '@/lib/authErrors'
-import { getAuthInstance, googleProvider } from '@/lib/firebase'
+import { getAuthInstance } from '@/lib/firebase'
+import { continueWithGoogle, useGoogleReturn } from '@/lib/google'
 import { getNext, withNext } from '@/lib/next'
 
 // One message per place: under the email, under the password, under Log in, or under Google
@@ -22,6 +23,7 @@ export default function Login() {
   const [errs, setErrs] = useState<Errs>({})
   const [next, setNextPath] = useState('/home') // read after load to avoid a server/browser mismatch
   useEffect(() => setNextPath(getNext()), [])
+  useGoogleReturn((google) => setErrs({ google }))
 
   // After logging in, go back to where they came from (e.g. a case reported as a guest)
   useEffect(() => {
@@ -49,13 +51,8 @@ export default function Login() {
 
   async function google() {
     setErrs({})
-    try {
-      const cred = await signInWithPopup(getAuthInstance(), googleProvider())
-      track(getAdditionalUserInfo(cred)?.isNewUser ? 'sign_up' : 'login', { method: 'google' })
-    } catch (x) {
-      if ((x as { code?: string }).code === 'auth/popup-blocked') return signInWithRedirect(getAuthInstance(), googleProvider())
-      setErrs({ google: authError(x) })
-    }
+    const google = await continueWithGoogle()
+    if (google) setErrs({ google })
   }
 
   const forgot = `/forgot${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ''}`

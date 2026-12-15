@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = ".next"
 
+# Google sign-in runs on our own address (see lib/google.ts): pass Firebase's sign-in pages on to Firebase
+[[redirects]]
+  from = "/__/auth/*"
+  to = "https://tracenaira.firebaseapp.com/__/auth/:splat"
+  status = 200
+  force = true
+
 [functions]
   directory = "netlify/functions"
 
